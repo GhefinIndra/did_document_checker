@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+#PDF and Image files
+*.pdf
+*.png
+*.jpg
+*.jpeg
+
+#Environment variables
+.env
+
+#temporary files
+temp_uploads/

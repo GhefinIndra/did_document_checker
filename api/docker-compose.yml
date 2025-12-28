@@ -1,0 +1,27 @@
+services:
+  did-ai-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "1234:1234"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Comment out these lines for production, uncomment for development
+      - ./llm_engine.py:/app/llm_engine.py
+      - ./object_detection.py:/app/object_detection.py
+      - ./main.py:/app/main.py
+      - ./lib:/app/lib
+      - ./routes:/app/routes
+      - ./utils.py:/app/utils.py
+      - ./dependencies.py:/app/dependencies.py
+      - ./.env:/app/.env
+      - ./temp_uploads:/app/temp_uploads
+    labels:
+      - "traefik.enable=true"
+      # - "traefik.http.routers.about.middlewares=basicauth"
+      - "traefik.http.routers.did-doc-checker.rule=Host(`did-doc-checker.dhiaul.my.id`)"
+      - "traefik.http.services.did-doc-checker.loadbalancer.server.port=1234" 
+    command: uvicorn main:app --host 0.0.0.0 --port 1234 --reload
+    restart: unless-stopped

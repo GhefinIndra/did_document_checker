@@ -1,0 +1,42 @@
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    ports:
+      - "1234:1234"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Comment out these lines for production, uncomment for development
+      - ./api/llm_engine.py:/app/llm_engine.py
+      - ./api/main.py:/app/main.py
+      - ./api/lib:/app/lib
+      - ./api/routes:/app/routes
+      - ./api/utils.py:/app/utils.py
+      - ./api/dependencies.py:/app/dependencies.py
+      - ./api/.env:/app/.env
+      - ./api/temp_uploads:/app/temp_uploads
+    command: uvicorn main:app --host 0.0.0.0 --port 1234 --reload
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+    ports:
+      - "8501:8501"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Comment out these lines for production, uncomment for development
+      - ./ui/streamlit_api_tester.py:/app/streamlit_api_tester.py
+      - ./ui/.env:/app/.env
+    labels:
+      - "traefik.enable=true"
+      # - "traefik.http.routers.about.middlewares=basicauth"
+      - "traefik.http.routers.did-doc-checker.rule=Host(`did-doc-checker.dhiaul.my.id`)"
+      - "traefik.http.services.did-doc-checker.loadbalancer.server.port=8501" 
+    depends_on:
+      - api
+    restart: unless-stopped

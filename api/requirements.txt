@@ -1,0 +1,16 @@
+httpx
+fastapi
+loguru
+pydantic
+pypdfium2
+python-dotenv
+tqdm
+uvicorn
+python-multipart
+pdf2image
+python-collection
+docling 
+aiofiles
+pytesseract
+Pillow
+fitz

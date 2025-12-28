@@ -1,0 +1,26 @@
+[project]
+name = "did-document-checker"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "aiofiles>=24.1.0",
+    "aiohttp",
+    "docling",
+    "fastapi",
+    "fitz>=0.0.1.dev2",
+    "httpx",
+    "loguru",
+    "pdf2image",
+    "pillow>=11.3.0",
+    "pydantic",
+    "pypdfium2",
+    "pytesseract>=0.3.13",
+    "python-collection",
+    "python-dotenv",
+    "python-multipart",
+    "requests",
+    "tqdm",
+    "uvicorn",
+]
